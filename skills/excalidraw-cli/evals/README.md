@@ -24,15 +24,15 @@ profile='(version 1)
 (allow network* (local unix-socket))
 (allow network* (remote unix-socket))'
 sandbox-exec -p "$profile" \
-  env -u OPENAI_API_KEY -u TYPESAFE_SYSTEMONE_API_KEY -u TYPESAFE_API_KEY \
+  env -u OPENAI_API_KEY -u TYPESAFE_API_KEY \
   GOPROXY=off GOTOOLCHAIN=local GOWORK=off GOTELEMETRY=off \
-  go test -v -count=1 ./cmd/excalidraw-cli ./internal/agentroom \
-  -run '^(TestNative(TwoCLIs|LayoutCLI|DecisionFallbackFixture|LostCommitReply)|TestJevFixture(Contract|Deadline))$'
+  go test -v -count=1 ./cmd/excalidraw-cli ./pkg/cli/services ./internal/agentroom \
+  -run '^(TestNative(TwoCLIs|LayoutCLI|DecisionFallbackFixture|LostCommitReply|ExportDashOutput)|TestJevFixture(Contract|Deadline)|TestRootCommand|TestStatusFromConfigPreservesWireEnvelope|TestExportOutputModes|TestInstalledVersion)$'
 ```
 
 | Case | Evidence to retain |
 | --- | --- |
-| Private sessions and peer evidence | `TestNativeTwoCLIs` exercises two sockets and expects `scene_init`, commit exit 6, and separate readback exit 0. |
+| Private sessions and peer evidence | `TestNativeTwoCLIs` exercises two sockets and expects `scene_init`, commit exit 6, and separate readback exit 0. The smoke example uses explicit `--json` for the saved response and peer readback. |
 | Default fast | `TestNativeLayoutCLI` checks the default selection, zero model calls, and the stale-placement guard. `TestNativeDecisionFallbackFixture` checks multiple candidates with no provider configured, also with zero calls. |
 | Simulated Jev | `TestJevFixtureContract` checks one synthetic request and the offered choice. `TestJevFixtureDeadline` checks one mock attempt and timeout fallback. Both use an HTTP fixture on loopback. |
 | Stale dependencies and lost replies | `TestNativeLayoutCLI` asserts zero writes on conflict. `TestNativeLostCommitReply` checks same-ID recovery with zero new frames and separate readback. |
