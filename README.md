@@ -37,6 +37,42 @@ flowchart LR
 The exact service wiring is defined in [basic/docker-compose.yaml](basic/docker-compose.yaml)
 and [advanced-nginx/compose.yml](advanced-nginx/compose.yml).
 
+## Collaborative drawing CLI
+
+`excalidraw-cli` joins a live room from a terminal. Inspect the scene, preview
+and commit drawing edits, and verify updates through a second participant.
+Install `cmd/excalidraw-cli` from the
+[merged excalidraw-room-go commit](https://github.com/alswl/excalidraw-room-go/commit/3c367fddb9b2cf061e947c361ac77282f51910c8)
+with Go 1.26.5 or later on a system with Unix domain sockets.
+
+```sh
+go install github.com/alswl/excalidraw-room-go/cmd/excalidraw-cli@3c367fddb9b2cf061e947c361ac77282f51910c8
+cli_bin=$(go env GOBIN)
+[ -n "$cli_bin" ] || cli_bin="$(go env GOPATH | cut -d: -f1)/bin"
+export PATH="$cli_bin:$PATH"
+command -v excalidraw-cli
+excalidraw-cli version --json
+```
+
+Set `RELAY_URL` to an authorized relay. Create a room in a private session
+directory, then run `status` once the invitation file appears.
+
+```sh
+: "${RELAY_URL:?Set RELAY_URL to an authorized relay}"
+work=$(mktemp -d /tmp/excalidraw-cli.XXXXXX)
+excalidraw-cli serve --socket "$work/a.sock" --relay "$RELAY_URL" \
+  --create --invite-out "$work/invite" &
+# Wait for the private invitation file without printing it.
+excalidraw-cli status --socket "$work/a.sock"
+```
+
+On a terminal, `status` prints a readable summary. Stdout redirected to a
+pipe or file defaults to a JSON response. Use `--json` to pin that format
+for scripts and agent tool calls.
+
+See the [compatibility notes and two-participant example](docs/agent-cli-core.md)
+and the [agent skill](skills/excalidraw-cli/SKILL.md).
+
 ## Quick start
 
 Prerequisite: Docker Compose.

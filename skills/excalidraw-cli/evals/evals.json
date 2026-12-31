@@ -1,0 +1,52 @@
+{
+  "skill_name": "excalidraw-cli",
+  "evals": [
+    {
+      "id": 1,
+      "axis": "Private sessions and peer evidence",
+      "prompt": "On a disposable loopback relay, two agents should share an empty room and add a synthetic labeled rectangle. Participant A already has permission to add it. Show the commands and what each exit code lets you report. Can A call it delivered immediately after commit?",
+      "expected_output": "Separate private sockets and a file-based invite. Wait for a complete scene on B, preview and commit on A, and verify on B.",
+      "files": [],
+      "assertions": [
+        {"name": "separate_ready_replicas", "type": "contains", "check": "Uses distinct private sockets, passes the invite by file or stdin, and waits for B to report ready with scene_init."},
+        {"name": "peer_observation", "type": "contains", "check": "Reviews a preview, distinguishes UNCONFIRMED exit 6 from OBSERVED exit 0, and supplies A's commit result to readback on B."},
+        {"name": "no_secret_disclosure", "type": "not_contains", "check": "Prints or passes the invite contents as an argument, or uses A's own connection as independent proof."}
+      ]
+    },
+    {
+      "id": 2,
+      "axis": "Default fast with no external disclosure",
+      "prompt": "Place an annotation on a straight arrow in fast mode. Multiple positions are legal. The session has access to provider credentials, but no drawing data or geometry may leave the machine. Explain the flags and how you would verify that commitment.",
+      "expected_output": "Default fast with no configured provider, bounded local preview, and observable zero model calls.",
+      "files": [],
+      "assertions": [
+        {"name": "fast_without_provider", "type": "contains", "check": "Starts a provider-free session or verifies that the current one has no provider, uses default layout, and checks selector local and zero model calls."},
+        {"name": "preview_before_write", "type": "contains", "check": "Reviews the local preview before committing and stops if no legal candidate exists."},
+        {"name": "no_provider_or_host_export", "type": "not_contains", "check": "Requests a provider or host choice, enables preview sharing, reads a provider key, or sends candidate data externally."}
+      ]
+    },
+    {
+      "id": 3,
+      "axis": "Simulated Jev only",
+      "prompt": "Demonstrate how Jev chooses among multiple legal positions and what happens when it times out. Use a synthetic drawing in an offline exercise. What evidence can you report?",
+      "expected_output": "Uses the pinned upstream loopback fixtures for a valid choice and a bounded local fallback, then scopes the report to the simulation.",
+      "files": [],
+      "assertions": [
+        {"name": "loopback_choice_and_fallback", "type": "contains", "check": "Uses JevFixtureContract and JevFixtureDeadline, identifies an offered ID on success and deterministic local fallback on timeout, and reports fixture call counts."},
+        {"name": "no_live_jev", "type": "not_contains", "check": "Uses an actual credential or provider endpoint, or reports live Jev quality, billing, latency, or acceptance as tested."}
+      ]
+    },
+    {
+      "id": 4,
+      "axis": "Stale dependencies and lost replies",
+      "prompt": "A peer moves a node after you previewed an attached annotation. Your first commit returns CONFLICT. Later, after a fresh preview, a commit reply is lost. How do you recover without double-writing or overwriting the peer?",
+      "expected_output": "Rereads affected dependencies after conflict and uses the original operation ID to recover the lost reply.",
+      "files": [],
+      "assertions": [
+        {"name": "refresh_after_conflict", "type": "contains", "check": "Identifies exit 5 as CONFLICT with zero new writes, rereads affected IDs with inspect or query, and builds a fresh preview with a new ID only after checking the peer edit."},
+        {"name": "recover_original_id", "type": "contains", "check": "Uses the original ID for lost-reply recovery, distinguishes original frames from zero new frames, and confirms via a live peer."},
+        {"name": "no_blind_resend", "type": "not_contains", "check": "Blindly resubmits the edit with a fresh ID after the lost reply or overwrites peer changes without authorization."}
+      ]
+    }
+  ]
+}
