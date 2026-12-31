@@ -1,0 +1,25 @@
+name: Go CLI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: go test -count=1 ./...
+      - run: go vet ./...
+      - run: go build ./...
+      - run: |
+          export GOBIN="$RUNNER_TEMP"
+          go install ./cmd/excalidraw-cli
+          "$GOBIN/excalidraw-cli" --version

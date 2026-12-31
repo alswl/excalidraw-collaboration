@@ -37,6 +37,22 @@ flowchart LR
 The exact service wiring is defined in [basic/docker-compose.yaml](basic/docker-compose.yaml)
 and [advanced-nginx/compose.yml](advanced-nginx/compose.yml).
 
+## Collaborative drawing CLI
+
+`excalidraw-cli` joins a live room from a terminal. Inspect the scene, preview
+and commit drawing edits, and verify updates through a second participant.
+The CLI uses Unix domain sockets and requires Go 1.26.5 or later to build.
+
+```sh
+go install github.com/alswl/excalidraw-collaboration/cmd/excalidraw-cli@master
+excalidraw-cli --help
+```
+
+From a source checkout, install the checked-out revision with
+`go install ./cmd/excalidraw-cli`. See the [CLI guide](docs/agent-cli-core.md)
+for room setup and examples, and the [agent skill](skills/excalidraw-cli/SKILL.md)
+for the collaboration workflow.
+
 ## Quick start
 
 Prerequisite: Docker Compose.

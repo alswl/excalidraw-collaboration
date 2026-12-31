@@ -1,0 +1,44 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "elements": [
+    {
+      "id": "original-text",
+      "type": "text",
+      "index": "a0",
+      "x": 12,
+      "y": 16,
+      "width": 143,
+      "height": 25,
+      "angle": 0,
+      "text": "Original note",
+      "originalText": "Original note",
+      "fontFamily": 5,
+      "fontSize": 20,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "lineHeight": 1.25,
+      "version": 1,
+      "versionNonce": 101,
+      "isDeleted": false,
+      "groupIds": []
+    },
+    {
+      "id": "original-shape",
+      "type": "ellipse",
+      "index": "a1",
+      "x": 200,
+      "y": 12,
+      "width": 60,
+      "height": 44,
+      "angle": 0,
+      "version": 2,
+      "versionNonce": 102,
+      "isDeleted": false,
+      "groupIds": [],
+      "extension": {"fixture": ["keep", 7]}
+    }
+  ],
+  "appState": {},
+  "files": {}
+}

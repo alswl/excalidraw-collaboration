@@ -1,0 +1,21 @@
+{
+  "order": {
+    "operation_id": "example-bring-text-front",
+    "kind": "order",
+    "id": "original-text",
+    "direction": "front"
+  },
+  "duplicate": {
+    "operation_id": "example-copy-shape",
+    "kind": "duplicate",
+    "id": "example-copy",
+    "ids": ["original-shape"],
+    "dx": 24,
+    "dy": 24
+  },
+  "replace": {
+    "operation_id": "example-reject-replacement",
+    "kind": "replace",
+    "id": "original-text"
+  }
+}
