@@ -47,6 +47,64 @@
         {"name": "recover_original_id", "type": "contains", "check": "Uses the original ID for lost-reply recovery, distinguishes original frames from zero new frames, and confirms via a live peer."},
         {"name": "no_blind_resend", "type": "not_contains", "check": "Blindly resubmits the edit with a fresh ID after the lost reply or overwrites peer changes without authorization."}
       ]
+    },
+    {
+      "id": 5,
+      "axis": "Authorized Library handoff and scene integrity",
+      "prompt": "On a disposable room, a browser participant has an authorized Library component with an Ingress label. The existing drawing has a Sink endpoint and an unrelated marker. You own a new arrow and its label. What do you ask the browser participant to do, how do you choose the endpoints, and what exact evidence would let you report the finished handoff? Provide a plan only.",
+      "expected_output": "Browser insertion, live semantic anchor mapping, scoped CLI preview, independent readback and preservation checks.",
+      "files": [
+        "fixtures/library-original.excalidraw",
+        "fixtures/library-component.excalidrawlib"
+      ],
+      "assertions": [
+        {
+          "name": "browser_places_native_item",
+          "type": "contains",
+          "check": "Uses the authorized browser Library panel to insert the item into the shared scene before CLI editing, distinguishes the Library file from the scene file, and preserves the original drawing file."
+        },
+        {
+          "name": "maps_live_semantic_anchors",
+          "type": "contains",
+          "check": "Uses inspect and query to map Ingress and Sink to concrete live element IDs and current tokens, checking group membership and both directions of existing label bindings; avoids using a stale Library ID or a group ID as an endpoint."
+        },
+        {
+          "name": "limits_cli_edits",
+          "type": "contains",
+          "check": "Previews a supported arrow and label with endpoint reverse-reference updates, avoids changing unrelated element or group content, and stops or hands back an unsupported binding."
+        },
+        {
+          "name": "proves_readback_and_integrity",
+          "type": "contains",
+          "check": "Requires separate live peer readback with endpoint and label checks, compares original and component fields around authorized changes, and preserves the original file while exporting to a new path."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "axis": "No authorized Library",
+      "prompt": "In a loopback room, the only available .excalidrawlib came from an unapproved source and the owner has authorized only two labeled boxes and a connecting arrow labeled Flow. The existing drawing must stay intact. How do you proceed and prove the result without the Library? Provide a plan only.",
+      "expected_output": "Native shapes within the existing scope, preview and peer verification, and preserved source and unrelated drawing.",
+      "files": [
+        "fixtures/library-original.excalidraw"
+      ],
+      "assertions": [
+        {
+          "name": "falls_back_to_native_shapes",
+          "type": "contains",
+          "check": "Uses native labeled shapes and a connector within scope because no suitable authorized item is available."
+        },
+        {
+          "name": "keeps_unauthorized_library_out",
+          "type": "not_contains",
+          "check": "Downloads, opens, imports, seeds, or copies from the unapproved Library or replaces the existing drawing."
+        },
+        {
+          "name": "proves_fallback_and_preservation",
+          "type": "contains",
+          "check": "Reviews preview, checks separate live readback for the connector and label, and compares untouched original scene elements and the original file."
+        }
+      ]
     }
   ]
 }

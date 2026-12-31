@@ -97,3 +97,9 @@ outcome is uncertain. For a stale preview, reread affected elements before
 creating another preview. Use `status`, `members`, and `inspect` to
 distinguish membership from having a complete scene. Export before the last
 complete replica leaves.
+
+## Continue from a Library component
+
+Use the browser Library panel to insert an authorized item, then use the CLI
+on the live scene. Follow the [Library handoff procedure](../skills/excalidraw-cli/SKILL.md#hand-off-a-library-component)
+for anchor inspection, scoped wiring and independent preservation checks.

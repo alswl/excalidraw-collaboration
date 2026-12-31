@@ -1,0 +1,89 @@
+{
+  "type": "excalidrawlib",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "libraryItems": [
+    {
+      "id": "library-test-component",
+      "status": "unpublished",
+      "created": 1,
+      "name": "Ingress component",
+      "elements": [
+        {
+          "id": "source-box",
+          "type": "rectangle",
+          "index": "a3",
+          "x": 40,
+          "y": 120,
+          "width": 140,
+          "height": 64,
+          "angle": 0,
+          "strokeColor": "#1e1e1e",
+          "backgroundColor": "transparent",
+          "fillStyle": "solid",
+          "strokeWidth": 2,
+          "strokeStyle": "solid",
+          "roughness": 1,
+          "opacity": 100,
+          "groupIds": [
+            "source-group"
+          ],
+          "frameId": null,
+          "roundness": null,
+          "seed": 110,
+          "version": 1,
+          "versionNonce": 510,
+          "isDeleted": false,
+          "boundElements": [
+            {
+              "id": "source-label",
+              "type": "text"
+            }
+          ],
+          "updated": 1,
+          "link": null,
+          "locked": false
+        },
+        {
+          "id": "source-label",
+          "type": "text",
+          "index": "a4",
+          "x": 70,
+          "y": 140,
+          "width": 80,
+          "height": 25,
+          "angle": 0,
+          "strokeColor": "#1e1e1e",
+          "backgroundColor": "transparent",
+          "fillStyle": "solid",
+          "strokeWidth": 2,
+          "strokeStyle": "solid",
+          "roughness": 1,
+          "opacity": 100,
+          "groupIds": [
+            "source-group"
+          ],
+          "frameId": null,
+          "roundness": null,
+          "seed": 112,
+          "version": 1,
+          "versionNonce": 512,
+          "isDeleted": false,
+          "boundElements": [],
+          "updated": 1,
+          "link": null,
+          "locked": false,
+          "containerId": "source-box",
+          "text": "Ingress",
+          "originalText": "Ingress",
+          "fontFamily": 5,
+          "fontSize": 20,
+          "textAlign": "center",
+          "verticalAlign": "middle",
+          "autoResize": true,
+          "lineHeight": 1.25
+        }
+      ]
+    }
+  ]
+}
