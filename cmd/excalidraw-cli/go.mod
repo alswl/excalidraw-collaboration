@@ -1,4 +1,4 @@
-module github.com/alswl/excalidraw-collaboration
+module github.com/alswl/excalidraw-collaboration/cmd/excalidraw-cli
 
 go 1.26.5
 

@@ -23,7 +23,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alswl/excalidraw-collaboration/internal/agentroom"
+	"github.com/alswl/excalidraw-collaboration/cmd/excalidraw-cli/internal/agentroom"
 )
 
 const nativePNGDigest = "c26e483d464cc792f55a661d5379cd72ef534e9666b0115dd9e5d9277076841d"
@@ -182,7 +182,7 @@ func makeImageSeed(t *testing.T, dir string) string {
 
 func fixturePNG(t *testing.T) []byte {
 	t.Helper()
-	png, err := os.ReadFile("../../internal/agentroom/testdata/test64.png")
+	png, err := os.ReadFile("internal/agentroom/testdata/test64.png")
 	if err != nil {
 		t.Fatal(err)
 	}

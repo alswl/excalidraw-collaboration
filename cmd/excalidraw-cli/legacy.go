@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"slices"
 
-	"github.com/alswl/excalidraw-collaboration/internal/agentroom"
+	"github.com/alswl/excalidraw-collaboration/cmd/excalidraw-cli/internal/agentroom"
 )
 
 func (s *service) draw(ctx context.Context, req request) response {

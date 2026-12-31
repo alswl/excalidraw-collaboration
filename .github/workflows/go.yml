@@ -11,15 +11,19 @@ permissions:
 jobs:
   cli:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cmd/excalidraw-cli
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-go@v6
         with:
-          go-version-file: go.mod
+          go-version-file: cmd/excalidraw-cli/go.mod
+          cache-dependency-path: cmd/excalidraw-cli/go.sum
       - run: go test -count=1 ./...
       - run: go vet ./...
       - run: go build ./...
       - run: |
           export GOBIN="$RUNNER_TEMP"
-          go install ./cmd/excalidraw-cli
+          go install .
           "$GOBIN/excalidraw-cli" --version

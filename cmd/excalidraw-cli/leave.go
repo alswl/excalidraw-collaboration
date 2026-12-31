@@ -8,7 +8,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/alswl/excalidraw-collaboration/internal/agentroom"
+	"github.com/alswl/excalidraw-collaboration/cmd/excalidraw-cli/internal/agentroom"
 )
 
 func (s *service) leave(ctx context.Context, allowLast bool) response {

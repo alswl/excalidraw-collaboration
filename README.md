@@ -48,8 +48,8 @@ go install github.com/alswl/excalidraw-collaboration/cmd/excalidraw-cli@master
 excalidraw-cli --help
 ```
 
-From a source checkout, install the checked-out revision with
-`go install ./cmd/excalidraw-cli`. See the [CLI guide](docs/agent-cli-core.md)
+From a source checkout, run `go install .` in `cmd/excalidraw-cli`. See the
+[CLI guide](docs/agent-cli-core.md)
 for room setup and examples, and the [agent skill](skills/excalidraw-cli/SKILL.md)
 for the collaboration workflow.
 

@@ -12,7 +12,7 @@ go install github.com/alswl/excalidraw-collaboration/cmd/excalidraw-cli@master
 excalidraw-cli --version
 ```
 
-To build the current checkout, run `go install ./cmd/excalidraw-cli`.
+To build the current checkout, run `go install .` in `cmd/excalidraw-cli`.
 Go places the binary in `GOBIN` or, by default, in `$(go env GOPATH)/bin`.
 The relay is provided by [excalidraw-room-go](https://github.com/alswl/excalidraw-room-go).
 
@@ -21,7 +21,7 @@ The relay is provided by [excalidraw-room-go](https://github.com/alswl/excalidra
 | Input | Revision or profile |
 | --- | --- |
 | Go relay | [c0a55bf](https://github.com/alswl/excalidraw-room-go/commit/c0a55bf176786c5d00a2d96e6e299d7455cccbd5), official Socket.IO Go v3.0.6 |
-| Go toolchain for product self-tests | Go 1.26.5, as declared in `go.mod`, with `GOTOOLCHAIN=local` |
+| Go toolchain for product self-tests | Go 1.26.5, as declared in `cmd/excalidraw-cli/go.mod` |
 | Upstream browser | [65d0ecd](https://github.com/excalidraw/excalidraw/tree/65d0ecd9010eb5aaba3e504ca7c5bf851e36489e) |
 | Official relay | [03ff435](https://github.com/excalidraw/excalidraw-room/tree/03ff435860b508d7cd9e005cfc90f7977ae2a593) |
 | Existing browser fork | [704168cd](https://github.com/alswl/excalidraw/tree/704168cd) |
@@ -78,7 +78,7 @@ If you already have a relay, use its URL in each `serve` command.
 ```sh
 work=$(mktemp -d /tmp/excalidraw-cli.XXXXXX)
 GOBIN="$work" go install github.com/alswl/excalidraw-room-go/cmd/server@v0.1.1-0.20261231102908-c0a55bf17678
-go build -o "$work/cli" ./cmd/excalidraw-cli
+(cd cmd/excalidraw-cli && go build -o "$work/cli" .)
 PORT=3002 "$work/server" &
 "$work/cli" serve --socket "$work/a.sock" --relay http://127.0.0.1:3002 \
   --create --invite-out "$work/invite" --seed cmd/excalidraw-cli/testdata/native-loop.excalidraw &
@@ -199,14 +199,16 @@ messages unchanged.
 ## Two-CLI self-test and browser rerun
 
 The rerun uses two independent CLI processes and an in-process relay from
-the public Go server package pinned in `go.mod`. It builds the tested CLI
+the public Go server package pinned in `cmd/excalidraw-cli/go.mod`. It builds the tested CLI
 with the checkout's commit stamp. The fixture is
 `cmd/excalidraw-cli/testdata/native-loop.excalidraw`. The original PNG input
-is `internal/agentroom/testdata/test64.png`, SHA-256
+is `cmd/excalidraw-cli/internal/agentroom/testdata/test64.png`, SHA-256
 `c26e483d464cc792f55a661d5379cd72ef534e9666b0115dd9e5d9277076841d`.
 
+Run the test commands in this guide from `cmd/excalidraw-cli`.
+
 ```sh
-go test -v -count=1 ./cmd/excalidraw-cli ./internal/agentroom -run '^TestNative'
+go test -v -count=1 . ./internal/agentroom -run '^TestNative'
 go test -count=1 ./...
 ```
 
@@ -327,7 +329,7 @@ separate supported editing path.
 ### Convergence self-test
 
 ```sh
-go test -v -count=1 ./cmd/excalidraw-cli -run '^TestNativeIntentConvergence$'
+go test -v -count=1 . -run '^TestNativeIntentConvergence$'
 go test -count=1 ./...
 ```
 
@@ -407,7 +409,7 @@ before treating the export as complete.
 ### Product rerun for FR-007 and A01
 
 ```sh
-go test -v -count=1 ./cmd/excalidraw-cli ./internal/agentroom \
+go test -v -count=1 . ./internal/agentroom \
   -run '^Test(NativeTwoCLIs|NativeImage|StorageReadback)'
 ```
 
@@ -420,7 +422,7 @@ to reread using `inspect` or `query` before previewing a new operation.
 The PNG test uses the same unchanged Go relay and two CLI processes as the
 scene-only test. It cold-reads the same live native reference on both
 participants before and after staggered reconnect. The original 9,001 bytes
-from `internal/agentroom/testdata/test64.png` retain SHA-256
+from `cmd/excalidraw-cli/internal/agentroom/testdata/test64.png` retain SHA-256
 `c26e483d464cc792f55a661d5379cd72ef534e9666b0115dd9e5d9277076841d`.
 The export retains byte-for-byte PNG fidelity. Missing, corrupted and
 different authenticated storage bytes prevent publication.
@@ -595,7 +597,7 @@ and cannot satisfy live-room write preflight or peer readback.
 ### A14–A16 product rerun
 
 ```sh
-go test -v -count=1 ./cmd/excalidraw-cli ./internal/agentroom \
+go test -v -count=1 . ./internal/agentroom \
   -run '^Test(Native(DrawingMatrix|StructureAndUndoMatrix|PublicDrawingExamples|FrameMembershipPreflight|RelativeEditSurvivesRestart|FileMatrix|ImportRequiresCompatibleStorage)|StoredScene)'
 ```
 
@@ -612,7 +614,7 @@ parity and independent acceptance remain separate checks.
 ### Reproduce native crop export and elbow endpoint movement
 
 ```sh
-go test -v -count=1 ./cmd/excalidraw-cli \
+go test -v -count=1 . \
   -run '^TestNative(CroppedImageExport|ElbowReroute)$'
 ```
 
@@ -645,7 +647,7 @@ of bound elbows still require a supported route.
 ### Reproduce the index, intent and scene handoff fixes
 
 ```sh
-go test -v -count=1 ./cmd/excalidraw-cli ./internal/agentroom -run '^TestNativeP1'
+go test -v -count=1 . ./internal/agentroom -run '^TestNativeP1'
 ```
 
 Two CLI processes submit creates against the same tail and converge on
@@ -662,7 +664,7 @@ the other participant holds the complete scene.
 ### Reproduce local handoff and operation recovery
 
 ```sh
-go test -v -count=1 ./cmd/excalidraw-cli ./internal/agentroom \
+go test -v -count=1 . ./internal/agentroom \
   -run '^TestNative(LocalInitialProof|LocalInitialIntent|InitialReceiptChecks|LostCommitReply|CommitReplyUnavailable|ReusedOperationID|IntentSemanticReadback)$'
 ```
 
@@ -677,7 +679,7 @@ when the same intent requested a position that the CLI preserved.
 ### Reproduce concurrent leave and stale reconnect guards
 
 ```sh
-go test -v -count=1 ./cmd/excalidraw-cli ./internal/agentroom \
+go test -v -count=1 . ./internal/agentroom \
   -run '^TestNative(LeavePendingDisconnect|ReconnectRetainsTombstoneAfterDelayedDeparture|ReconnectRejectsIncompleteInitial|PendingInitialKeepsCandidateUnderOversizedPressure|PendingInitialRecoversAfterOversizedProjection|P1UnprovenPeerLeave)$'
 ```
 
@@ -693,7 +695,7 @@ same connection.
 ### Reproduce departure follow-up fixes
 
 ```sh
-go test -v -count=1 ./cmd/excalidraw-cli ./internal/agentroom \
+go test -v -count=1 . ./internal/agentroom \
   -run '^TestNative(UnreadableReceiptKeepsOperationID|ElbowTranslateAndRotation|SeedFIFOAndSubcommandHelp|CommitCountsOnlyQueuedUpdate)$'
 ```
 
@@ -716,7 +718,7 @@ readback of the rotated shape.
 ### Reproduce drawing and CLI review fixes
 
 ```sh
-go test -v -count=1 ./cmd/excalidraw-cli -run '^TestNative(Review|ElbowReroute)'
+go test -v -count=1 . -run '^TestNative(Review|ElbowReroute)'
 ```
 
 The fixtures verify fixed elbow segments and fractional label placement,
@@ -850,7 +852,7 @@ write frames even if a model returned a valid ID. Native write results
 still require separate readback.
 
 ```sh
-go test -v -count=1 ./cmd/excalidraw-cli ./internal/agentroom \
+go test -v -count=1 . ./internal/agentroom \
   -run '^Test(NativeLayoutCLI|NativeDecisionFallbackFixture|DecisionFixture|JevFixture|Selector|SoleAndEmpty)'
 ```
 
