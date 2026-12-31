@@ -41,17 +41,32 @@ and [advanced-nginx/compose.yml](advanced-nginx/compose.yml).
 
 `excalidraw-cli` joins a live room from a terminal. Inspect the scene, preview
 and commit drawing edits, and verify updates through a second participant.
-The CLI uses Unix domain sockets and requires Go 1.26.5 or later to build.
+The CLI is developed in [excalidraw-room-go #4](https://github.com/alswl/excalidraw-room-go/pull/4).
+To try that PR's pinned preview, build its `cmd/excalidraw-cli` with
+Go 1.26.5 or later on a system with Unix domain sockets.
 
 ```sh
-go install github.com/alswl/excalidraw-collaboration/cmd/excalidraw-cli@master
+git clone https://github.com/alswl/excalidraw-room-go.git
+git -C excalidraw-room-go fetch origin 62382774169c492a0868ce292e7082d3e35a1cc7
+git -C excalidraw-room-go checkout --detach FETCH_HEAD
+(cd excalidraw-room-go && go install ./cmd/excalidraw-cli)
 excalidraw-cli --help
 ```
 
-From a source checkout, run `go install .` in `cmd/excalidraw-cli`. See the
-[CLI guide](docs/agent-cli-core.md)
-for room setup and examples, and the [agent skill](skills/excalidraw-cli/SKILL.md)
-for the collaboration workflow.
+Set `RELAY_URL` to an authorized relay. Create a room in a private session
+directory, then run `status` once the invitation file appears.
+
+```sh
+: "${RELAY_URL:?Set RELAY_URL to an authorized relay}"
+work=$(mktemp -d /tmp/excalidraw-cli.XXXXXX)
+excalidraw-cli serve --socket "$work/a.sock" --relay "$RELAY_URL" \
+  --create --invite-out "$work/invite" &
+# Wait for the private invitation file without printing it.
+excalidraw-cli status --socket "$work/a.sock"
+```
+
+See the [compatibility notes and two-participant example](docs/agent-cli-core.md)
+and the [agent skill](skills/excalidraw-cli/SKILL.md).
 
 ## Quick start
 

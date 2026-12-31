@@ -8,10 +8,13 @@ description: Collaborate in a native Excalidraw room with separate CLI sessions.
 Install `excalidraw-cli` using the [repository instructions](../../README.md#collaborative-drawing-cli).
 Use the relay URL from your Excalidraw deployment.
 
-Work in fast mode by default. If the host exposes model or reasoning
-settings, Flash or low reasoning is suitable for routine drawing. Leave that
-choice to the host or user. Use `layout --selector local` to keep layout
-selection local.
+Work in fast mode by default. Start sessions without `--fast-provider` and
+run `layout` without provider, preview-sharing, or host-selection flags.
+Use `layout --selector local` when the user asks to explicitly pin local
+placement. Keep drawings, labels, geometry summaries, previews, native IDs,
+local paths, invitations, and credentials out of selector services.
+Use only an authorized room relay for collaboration. For evaluation, use
+synthetic rooms on loopback and simulate Jev through the upstream fixtures.
 
 Keep one private local session per participant and use a different socket for
 each agent. Share the invite through a restricted file or stdin. Pass the relay
@@ -85,7 +88,7 @@ preserves a field that differs from the intent.
 
 When the observer received its initial scene from a known separate local CLI,
 explicitly name that source with `initial_source_socket` to request read-only
-handoff evidence. Follow the [local handoff example](../../docs/agent-cli-core.md#verify-an-initial-scene-through-a-named-local-source).
+handoff evidence. Follow the [upstream handoff example](https://github.com/alswl/excalidraw-room-go/blob/62382774169c492a0868ce292e7082d3e35a1cc7/docs/agent-cli-core.md#verify-an-initial-scene-through-a-named-local-source).
 
 When seeding a new room with embedded images, configure both participants
 with the existing self-hosted HTTP storage API via `--storage-url`. Keep
@@ -98,7 +101,7 @@ readback and any browser visibility check as separate evidence.
 For compound drawing, use `edit` and supply the affected native IDs and
 tokens. Query relevant groups or frames before preview. Review derived
 geometry, references and layer changes in the preview before committing.
-See the [layer order and duplicate examples](../../docs/agent-cli-core.md#reproduce-layer-order-duplication-and-replacement-refusal).
+See the [upstream layer order and duplicate examples](https://github.com/alswl/excalidraw-room-go/blob/62382774169c492a0868ce292e7082d3e35a1cc7/docs/agent-cli-core.md#reproduce-layer-order-duplication-and-replacement-refusal).
 Use `undo` only for an operation in your local journal. If a dependency
 changed, reread the affected elements and ask the user before proposing
 another edit.
@@ -112,21 +115,9 @@ live sessions.
 
 ## Select an annotation position
 
-Use `layout` for an existing straight arrow and review the selected preview.
-An already satisfied intent, a reusable legal position and a single legal
-candidate are resolved locally. With multiple legal candidates, fast mode
-uses one authorized provider call within budget and falls back directly to
-local placement on failure.
-
-Pass `serve --fast-provider openai` or `serve --fast-provider typesafe` only
-with session-wide authorization for geometry summaries. For one operation,
-use an authorized `layout --decision openai` or `--decision typesafe`.
-A key alone grants no disclosure permission. OpenAI's
-`--decision-preview` requires separate image authorization. Keep raw
-drawings, native IDs, room links, credentials and local paths out of
-selector exchanges.
-
-For an authorized host choice, use `--selector agent --host`. If the CLI
-returns `awaiting_host`, use only the sanitized offer and answer with one
-listed ID or abstain through `choose`. Check the resulting preview before
-committing. Keep higher reasoning and further provider calls opt-in.
+Use `layout` for an existing straight arrow. An already satisfied intent,
+a reusable legal position, and a single legal candidate are resolved locally.
+When multiple legal candidates remain, fast mode uses local placement in a
+session without a configured provider. Stop when no legal position exists.
+Review the selected preview before committing. If the scene changes, reread
+the dependencies and generate a fresh preview with a new operation ID.
