@@ -8,12 +8,12 @@ from its public source commit while the PR is open.
 
 | Component | Profile used for the Skill checks |
 | --- | --- |
-| CLI | [6238277](https://github.com/alswl/excalidraw-room-go/tree/62382774169c492a0868ce292e7082d3e35a1cc7/cmd/excalidraw-cli), Go 1.26.5, Unix domain sockets |
+| CLI | [4765d8d](https://github.com/alswl/excalidraw-room-go/tree/4765d8d2506cdb373631bc20c7c0fc4cc5c79659/cmd/excalidraw-cli), Go 1.26.5, Unix domain sockets |
 | Relay | The same source tree includes the relay from [c0a55bf](https://github.com/alswl/excalidraw-room-go/commit/c0a55bf176786c5d00a2d96e6e299d7455cccbd5), using Socket.IO Go v3.0.6 |
 | Storage and browser | The loopback drawing example uses an empty room and no storage. Use the upstream guide for image storage, browser compatibility, and the limits of existing checks. |
 | Layout | Fast by default, with local selection when the session has no provider configured. Jev is exercised by loopback fixtures. |
 
-The [upstream CLI guide](https://github.com/alswl/excalidraw-room-go/blob/62382774169c492a0868ce292e7082d3e35a1cc7/docs/agent-cli-core.md)
+The [upstream CLI guide](https://github.com/alswl/excalidraw-room-go/blob/4765d8d2506cdb373631bc20c7c0fc4cc5c79659/docs/agent-cli-core.md)
 has the full command reference, storage requirements, and protocol details.
 Use the [companion skill](../skills/excalidraw-cli/SKILL.md) for the agent
 workflow and the [evaluation cases](../skills/excalidraw-cli/evals/README.md)

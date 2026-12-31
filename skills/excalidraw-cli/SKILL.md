@@ -88,7 +88,7 @@ preserves a field that differs from the intent.
 
 When the observer received its initial scene from a known separate local CLI,
 explicitly name that source with `initial_source_socket` to request read-only
-handoff evidence. Follow the [upstream handoff example](https://github.com/alswl/excalidraw-room-go/blob/62382774169c492a0868ce292e7082d3e35a1cc7/docs/agent-cli-core.md#verify-an-initial-scene-through-a-named-local-source).
+handoff evidence. Follow the [upstream handoff example](https://github.com/alswl/excalidraw-room-go/blob/4765d8d2506cdb373631bc20c7c0fc4cc5c79659/docs/agent-cli-core.md#verify-an-initial-scene-through-a-named-local-source).
 
 When seeding a new room with embedded images, configure both participants
 with the existing self-hosted HTTP storage API via `--storage-url`. Keep
@@ -101,7 +101,7 @@ readback and any browser visibility check as separate evidence.
 For compound drawing, use `edit` and supply the affected native IDs and
 tokens. Query relevant groups or frames before preview. Review derived
 geometry, references and layer changes in the preview before committing.
-See the [upstream layer order and duplicate examples](https://github.com/alswl/excalidraw-room-go/blob/62382774169c492a0868ce292e7082d3e35a1cc7/docs/agent-cli-core.md#reproduce-layer-order-duplication-and-replacement-refusal).
+See the [upstream layer order and duplicate examples](https://github.com/alswl/excalidraw-room-go/blob/4765d8d2506cdb373631bc20c7c0fc4cc5c79659/docs/agent-cli-core.md#reproduce-layer-order-duplication-and-replacement-refusal).
 Use `undo` only for an operation in your local journal. If a dependency
 changed, reread the affected elements and ask the user before proposing
 another edit.

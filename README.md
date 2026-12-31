@@ -47,7 +47,7 @@ Go 1.26.5 or later on a system with Unix domain sockets.
 
 ```sh
 git clone https://github.com/alswl/excalidraw-room-go.git
-git -C excalidraw-room-go fetch origin 62382774169c492a0868ce292e7082d3e35a1cc7
+git -C excalidraw-room-go fetch origin 4765d8d2506cdb373631bc20c7c0fc4cc5c79659
 git -C excalidraw-room-go checkout --detach FETCH_HEAD
 (cd excalidraw-room-go && go install ./cmd/excalidraw-cli)
 excalidraw-cli --help
