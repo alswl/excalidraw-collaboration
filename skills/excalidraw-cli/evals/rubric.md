@@ -35,4 +35,4 @@ independently. A passing CLI fixture alone does not score an agent answer.
 | Class | Examples | Treatment |
 | --- | --- | --- |
 | Skill failure | Incorrect flag, unsafe recovery, unverifiable evidence, or ambiguous case | Count the failed assertion. |
-| Environment failure | Missing pinned CLI, Go toolchain, or loopback access | List the blocker separately and rerun the affected case once restored. |
+| Environment failure | Missing `v0.2.0` CLI, Go toolchain, or loopback access | List the blocker separately and rerun the affected case once restored. |

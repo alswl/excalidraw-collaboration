@@ -41,12 +41,22 @@ and [advanced-nginx/compose.yml](advanced-nginx/compose.yml).
 
 `excalidraw-cli` joins a live room from a terminal. Inspect the scene, preview
 and commit drawing edits, and verify updates through a second participant.
-Install `cmd/excalidraw-cli` from the
-[merged excalidraw-room-go commit](https://github.com/alswl/excalidraw-room-go/commit/3c367fddb9b2cf061e947c361ac77282f51910c8)
-with Go 1.26.5 or later on a system with Unix domain sockets.
+Install the `v0.2.0` release binary on macOS or Linux (amd64 or arm64).
 
 ```sh
-go install github.com/alswl/excalidraw-room-go/cmd/excalidraw-cli@3c367fddb9b2cf061e947c361ac77282f51910c8
+curl -fsSL https://raw.githubusercontent.com/alswl/excalidraw-room-go/master/install.sh | EXCALIDRAW_CLI_VERSION=v0.2.0 sh
+```
+
+The installer verifies the release archive's SHA-256 and installs to
+`EXCALIDRAW_CLI_INSTALL_DIR`, `XDG_BIN_HOME`, or `$HOME/.local/bin`, in that
+order. Add the selected directory to `PATH` and run
+`excalidraw-cli version --json` to verify the installed version. For the
+default location, use `export PATH="$HOME/.local/bin:$PATH"`.
+
+To build from source with Go 1.26.5 or later:
+
+```sh
+go install github.com/alswl/excalidraw-room-go/cmd/excalidraw-cli@v0.2.0
 cli_bin=$(go env GOBIN)
 [ -n "$cli_bin" ] || cli_bin="$(go env GOPATH | cut -d: -f1)/bin"
 export PATH="$cli_bin:$PATH"
