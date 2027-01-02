@@ -75,14 +75,31 @@ reference on each endpoint. The preexisting reverse text reference stays on
 the source box. Commit only after review.
 
 ```sh
-rc=0
+commit_rc=0
 printf '%s\n' '{"operation_id":"library-link"}' |
-  excalidraw-cli commit --socket "$work/a.sock" --json > "$work/commit.json" || rc=$?
-if [ "$rc" -eq 6 ]; then
-  excalidraw-cli readback --socket "$work/b.sock" --json --input "$work/commit.json"
-  excalidraw-cli inspect --socket "$work/b.sock" --json > "$work/after.json"
-  excalidraw-cli export --socket "$work/b.sock" --output "$work/result.excalidraw"
+  excalidraw-cli commit --socket "$work/a.sock" --json > "$work/commit.json" || commit_rc=$?
+printf 'Commit exit %s\n' "$commit_rc"
+```
+
+After commit exits 6 with `UNCONFIRMED`, run this block on the peer.
+If readback also returns `UNCONFIRMED`, wait for the peer's room state to
+update (use `watch --after REVISION` if needed), then rerun only the readback
+block with the same `commit.json`. Do not resubmit the commit.
+
+```sh
+readback_rc=0
+excalidraw-cli readback --socket "$work/b.sock" --json --input "$work/commit.json" \
+  > "$work/readback.json" || readback_rc=$?
+if [ "$readback_rc" -eq 0 ] &&
+  jq -e '.code == "OBSERVED"' "$work/readback.json" >/dev/null; then
+  excalidraw-cli inspect --socket "$work/b.sock" --json > "$work/after.json" &&
+  excalidraw-cli export --socket "$work/b.sock" --output "$work/result.excalidraw" &&
   shasum -a 256 -c "$work/original.sha256"
+elif [ "$readback_rc" -eq 6 ] &&
+  jq -e '.code == "UNCONFIRMED"' "$work/readback.json" >/dev/null; then
+  printf '%s\n' 'Wait for the peer to update, then read back the same receipt.' >&2
+else
+  printf 'Readback did not confirm the edit (exit %s). Inspect readback.json.\n' "$readback_rc" >&2
 fi
 ```
 
