@@ -119,6 +119,37 @@ file. Use `storage-snapshot --storage-url API --invite FILE` to inspect the
 stored scene over HTTP. Check live room preflight and peer readback through
 live sessions.
 
+## Hand off a Library component
+
+When a suitable authorized Library item is available, have the browser
+participant insert it into the shared scene using the Library panel. A
+`.excalidrawlib` file is a reusable item collection. An `.excalidraw` file
+is a drawing scene with elements and any associated files. Keep the
+original scene file. Load the collection through the browser's Library
+panel and use the CLI on the placed scene elements. If no suitable
+authorized item is available, use default native shapes in the agreed scope.
+
+Wait for the live placement, then use `inspect --json` and `query --json`
+with the live IDs or `group_id`. Record the element types, group membership,
+`containerId`, existing `boundElements` and connector bindings. Match
+visible labels and the user's intended meaning to a specific live element ID
+for each endpoint. Use fresh dependency tokens. IDs in the Library item can
+change when inserted. Ask about ambiguity before choosing an anchor.
+
+Agree on the arrow, annotation, and reverse-reference changes at the
+endpoints. Use `draw` for supported ungrouped nodes or preview an `edit` for
+a supported grouped endpoint. If the CLI rejects the geometry, keep the
+component intact and coordinate a browser-side edit or an approved native
+anchor. Review the preview before committing. Use a separate ready
+participant for `readback --json` and query the arrow, label and endpoints.
+Compare the live before and after records for existing shapes, groups,
+bindings, and unaffected elements. Allow only the agreed changes and their
+revision fields. Export to a new path, check that the original file is
+unchanged, and verify referenced image bytes separately when present.
+
+See the [Library handoff exercise](evals/library-handoff.md) for a
+repeatable synthetic check and the evidence to capture from a browser run.
+
 ## Select an annotation position
 
 Use `layout` for an existing straight arrow. An already satisfied intent,

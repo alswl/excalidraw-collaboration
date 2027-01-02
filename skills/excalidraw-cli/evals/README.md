@@ -40,3 +40,6 @@ sandbox-exec -p "$profile" \
 Report which assertions the agent answer satisfied, which CLI checks ran,
 and any remaining gaps. Use the [two-participant example](../../../docs/agent-cli-core.md#verify-a-drawing-through-a-second-participant)
 for a direct smoke run.
+
+Use the [Library handoff evaluation](library-handoff.md) for cases 5 and 6.
+Record browser insertion and the synthetic CLI handoff as distinct evidence.
