@@ -2,8 +2,8 @@
 
 Use a disposable loopback room and the synthetic
 [original drawing](fixtures/library-original.excalidraw) and
-[Library item](fixtures/library-component.excalidrawlib). Install the pinned
-CLI and use the local relay from the
+[Library item](fixtures/library-component.excalidrawlib). Install the
+`v0.2.0` CLI and use the local relay from the
 [compatibility guide](../../../docs/agent-cli-core.md). Run cases 5 and 6
 from [evals.json](evals.json) against the candidate and the prior skill.
 Grade the plans against the rubric. Use a command trace to check the actual

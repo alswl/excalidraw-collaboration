@@ -9,7 +9,7 @@ artifacts. An independent baseline or trigger evaluation is a separate run.
 
 ## Local CLI fixtures
 
-Use the pinned source listed in the [compatibility notes](../../../docs/agent-cli-core.md).
+Use the `v0.2.0` source listed in the [compatibility notes](../../../docs/agent-cli-core.md).
 From that upstream checkout, verify that the toolchain and dependencies are
 cached, then run with outbound network blocked except loopback. Clear
 provider credentials from the test environment. For example, on macOS:
@@ -43,3 +43,10 @@ for a direct smoke run.
 
 Use the [Library handoff evaluation](library-handoff.md) for cases 5 and 6.
 Record browser insertion and the synthetic CLI handoff as distinct evidence.
+
+## Documentation check
+
+Run `node scripts/check-cli-docs.mjs` at the repository root with Node 24.
+It checks README install order, release consistency, and CLI documentation
+links against the verified release references and local files. The check
+runs offline and does not execute the installer.

@@ -1,41 +1,44 @@
 # CLI compatibility and examples
 
 Use the [README installation steps](../README.md#collaborative-drawing-cli)
-to install the CLI from the pinned commit on the upstream `master` branch.
+to install the `v0.2.0` CLI. The installer lives on upstream `master` and
+the README command selects the release with `EXCALIDRAW_CLI_VERSION`.
+Without that variable, the installer resolves the latest stable release.
 
 | Component | Profile used for the Skill checks |
 | --- | --- |
-| CLI | [3c367fd](https://github.com/alswl/excalidraw-room-go/tree/3c367fddb9b2cf061e947c361ac77282f51910c8/cmd/excalidraw-cli), Go 1.26.5, Unix domain sockets |
-| Relay | The same source tree includes the relay from [c0a55bf](https://github.com/alswl/excalidraw-room-go/commit/c0a55bf176786c5d00a2d96e6e299d7455cccbd5), using Socket.IO Go v3.0.6 |
+| CLI | [v0.2.0](https://github.com/alswl/excalidraw-room-go/releases/tag/v0.2.0), macOS or Linux on amd64 or arm64 for release binaries, Go 1.26.5 or later for source builds |
+| Relay | The `v0.2.0` source includes the Go relay using Socket.IO Go v3.0.6 |
 | Storage and browser | The loopback drawing example uses an empty room and no storage. Use the upstream guide for image storage, browser compatibility, and the limits of existing checks. |
 | Layout | Fast by default, with local selection when the session has no provider configured. Jev is exercised by loopback fixtures. |
 
-The [upstream CLI guide](https://github.com/alswl/excalidraw-room-go/blob/3c367fddb9b2cf061e947c361ac77282f51910c8/docs/agent-cli-core.md)
+The [upstream CLI guide](https://github.com/alswl/excalidraw-room-go/blob/v0.2.0/docs/agent-cli-core.md)
 has the full command reference, storage requirements, and protocol details.
 Use the [companion skill](../skills/excalidraw-cli/SKILL.md) for the agent
 workflow and the [evaluation cases](../skills/excalidraw-cli/evals/README.md)
 to check it.
 
-## Build with a version stamp
+## Installation paths and build metadata
 
-`go install` writes to `GOBIN` when set, or to the first `GOPATH` entry
-under `bin`. Put that directory on `PATH` or invoke the binary by path.
-A versioned install reports the module version and its commit prefix.
+The release installer uses `EXCALIDRAW_CLI_INSTALL_DIR`, `XDG_BIN_HOME`, or
+`$HOME/.local/bin`, in that order. `go install` writes to `GOBIN` or to
+`bin` under the first `GOPATH` entry. Put the selected directory on
+`PATH` or invoke the binary by path.
 
 For a binary stamped with the project version, Git commit and UTC build
-time, use [the upstream `build-cli` target](https://github.com/alswl/excalidraw-room-go/blob/3c367fddb9b2cf061e947c361ac77282f51910c8/Makefile#L83-L89)
-from a Git checkout of the pinned revision.
+time, use [the upstream `build-cli` target](https://github.com/alswl/excalidraw-room-go/blob/v0.2.0/Makefile)
+from a Git checkout of the release tag.
 
 ```sh
-git clone https://github.com/alswl/excalidraw-room-go.git
-git -C excalidraw-room-go checkout --detach 3c367fddb9b2cf061e947c361ac77282f51910c8
-make -C excalidraw-room-go build-cli
+git clone --branch v0.2.0 --depth 1 https://github.com/alswl/excalidraw-room-go.git
+make -C excalidraw-room-go build-cli CLI_VERSION=v0.2.0
 excalidraw-room-go/bin/excalidraw-cli version --json
 ```
 
 `make build-cli` leaves the binary under `bin/` in that checkout.
 `version --json` reports `version`, `commit`, and `build_time`.
-A versioned Go install can report `unknown` for `build_time`.
+The release binary includes all three fields. A tagged Go install reports
+the module version and can report `unknown` for `commit` and `build_time`.
 
 ## Output and input
 
